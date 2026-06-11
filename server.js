@@ -17,7 +17,11 @@ app.get('/api/tasks', (req, res) => {
 });
 
 app.post('/api/tasks', (req, res) => {
-  const task = { id: nextId++, title: req.body.title, done: false };
+  const { title } = req.body;
+  if (typeof title !== 'string' || title.trim() === '') {
+    return res.status(400).json({ error: 'title is required and must be a non-empty string' });
+  }
+  const task = { id: nextId++, title: title.trim(), done: false };
   tasks.push(task);
   res.status(201).json(task);
 });
@@ -29,5 +33,9 @@ app.patch('/api/tasks/:id/done', (req, res) => {
   res.json(task);
 });
 
-const port = process.env.PORT || 3000;
-app.listen(port, () => console.log(`TaskBoard listening on :${port}`));
+if (require.main === module) {
+  const port = process.env.PORT || 3000;
+  app.listen(port, () => console.log(`TaskBoard listening on :${port}`));
+}
+
+module.exports = app;
