@@ -40,6 +40,10 @@
           btn.onclick = async () => { await fetch(`/api/tasks/${t.id}/done`, { method: 'PATCH' }); load(); };
           li.appendChild(btn);
         }
+        const del = document.createElement('button');
+        del.textContent = 'x';
+        del.onclick = async () => { await fetch(`/api/tasks/${t.id}`, { method: 'DELETE' }); load(); };
+        li.appendChild(del);
         list.appendChild(li);
       }
     }
