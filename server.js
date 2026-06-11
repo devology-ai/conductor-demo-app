@@ -29,5 +29,14 @@ app.patch('/api/tasks/:id/done', (req, res) => {
   res.json(task);
 });
 
-const port = process.env.PORT || 3000;
-app.listen(port, () => console.log(`TaskBoard listening on :${port}`));
+// Unknown /api/* routes return JSON 404 instead of falling through to static.
+app.use('/api', (req, res) => {
+  res.status(404).json({ error: 'not found' });
+});
+
+if (require.main === module) {
+  const port = process.env.PORT || 3000;
+  app.listen(port, () => console.log(`TaskBoard listening on :${port}`));
+}
+
+module.exports = app;
