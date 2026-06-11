@@ -29,5 +29,9 @@ app.patch('/api/tasks/:id/done', (req, res) => {
   res.json(task);
 });
 
-const port = process.env.PORT || 3000;
-app.listen(port, () => console.log(`TaskBoard listening on :${port}`));
+if (require.main === module) {
+  const port = process.env.PORT || 3000;
+  app.listen(port, () => console.log(`TaskBoard listening on :${port}`));
+}
+
+module.exports = app;
