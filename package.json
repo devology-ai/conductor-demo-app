@@ -1,0 +1,14 @@
+{
+  "name": "taskboard",
+  "version": "1.0.0",
+  "description": "A tiny task tracker — demo target for Conductor",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}
