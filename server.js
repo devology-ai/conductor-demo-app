@@ -29,5 +29,20 @@ app.patch('/api/tasks/:id/done', (req, res) => {
   res.json(task);
 });
 
-const port = process.env.PORT || 3000;
-app.listen(port, () => console.log(`TaskBoard listening on :${port}`));
+app.patch('/api/tasks/:id', (req, res) => {
+  const { title } = req.body;
+  if (typeof title !== 'string' || title.trim() === '') {
+    return res.status(400).json({ error: 'title is required' });
+  }
+  const task = tasks.find((t) => t.id === Number(req.params.id));
+  if (!task) return res.status(404).json({ error: 'task not found' });
+  task.title = title;
+  res.json(task);
+});
+
+if (require.main === module) {
+  const port = process.env.PORT || 3000;
+  app.listen(port, () => console.log(`TaskBoard listening on :${port}`));
+}
+
+module.exports = app;
